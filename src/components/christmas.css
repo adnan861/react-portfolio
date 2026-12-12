@@ -1,0 +1,157 @@
+.holiday-card,
+.holiday-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #173e28;
+  color: #fffaf0;
+  font-weight: 700;
+  border: 1px solid #bd975c;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.holiday-card {
+  position: fixed;
+  z-index: 7;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 10px 14px;
+  font-size: 0.91rem;
+  box-shadow: 0 6px 22px #23170338;
+}
+.holiday-card span:last-child {
+  font-size: 1.7rem;
+  line-height: 1;
+  color: #ebbd6a;
+}
+.holiday-card:hover,
+.holiday-cta:hover {
+  background: #28593c;
+}
+.holiday-card.holiday-raised {
+  right: calc(max(16px, env(safe-area-inset-right)) + 58px);
+}
+.holiday-dialog {
+  --pine: #163f27;
+  --pine-light: #629067;
+  --holiday-paper: #fcf7ee;
+  width: min(448px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+  border: 1px solid var(--gold-border);
+  border-radius: 30px;
+  background: var(--holiday-paper);
+  color: var(--ink);
+  box-shadow: 0 20px 64px #20170c40;
+}
+[data-theme="dark"] .holiday-dialog {
+  --pine: #a9d5ae;
+  --pine-light: #498665;
+  --holiday-paper: #16281f;
+}
+.holiday-dialog::backdrop {
+  background: #24190e30;
+}
+.holiday-body {
+  position: relative;
+  padding: 20px 22px 14px;
+  text-align: center;
+}
+.holiday-close,
+.holiday-later {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.holiday-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.holiday-close::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+}
+.holiday-close:focus:not(:focus-visible) {
+  outline: none;
+}
+.holiday-art {
+  width: min(69%, 236px, 38dvh);
+  aspect-ratio: 260/178;
+  margin: 0 auto 14px;
+  position: relative;
+  color: var(--pine);
+}
+.holiday-art div svg {
+  width: 12%;
+  height: auto;
+}
+.holiday-art div svg:nth-child(2) {
+  width: 19%;
+  margin: 0 -1%;
+  z-index: 1;
+}
+.holiday-dialog h2 {
+  font-size: clamp(1.48rem, 7vw, 2.38rem);
+  color: var(--pine);
+}
+#holiday-copy {
+  text-wrap: balance;
+  margin: 13px 0 18px;
+  line-height: 1.5;
+  font-size: clamp(0.94rem, 3.8vw, 1.1rem);
+}
+.holiday-cta {
+  min-height: 48px;
+  width: min(100%, 264px);
+  border-radius: 9px;
+}
+.holiday-later {
+  display: block;
+  margin: 6px auto 0;
+  min-height: 42px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.93rem;
+}
+@media (max-width: 640px) {
+  .holiday-card {
+    padding: 6px 10px;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .holiday-card svg {
+    width: 28px;
+    height: 32px;
+  }
+  .holiday-raised span:not(:first-child) {
+    display: none;
+  }
+  .holiday-dialog {
+    border-radius: 22px;
+  }
+  .holiday-body {
+    padding: 24px 14px 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-dialog[open] {
+    animation: season-in 0.28s ease-out;
+  }
+  @keyframes season-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}

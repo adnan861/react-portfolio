@@ -1,3 +1,4 @@
+import Christmas from "./components/Christmas";
 import { useState, useEffect } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import Header from "./components/Header";
@@ -83,6 +84,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Christmas pastHero={pastHero} />
       <a
         className="icon-button back-to-top"
         id="back-to-top"

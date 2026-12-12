@@ -103,7 +103,9 @@ export default function Contact() {
         <div className="shell contact-grid grid wide:grid-cols-[.95fr_1.05fr]">
           <div>
             <p className="eyebrow">Get in Touch</p>
-            <h2 id="contact-title">Let’s Build Something Together</h2>
+            <h2 id="contact-title" tabIndex={-1}>
+              Let’s Build Something Together
+            </h2>
             <address className="contact-details">
               <div>
                 <Icon name="mail" className="icon icon-mail" />
